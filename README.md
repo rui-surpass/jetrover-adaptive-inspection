@@ -1,45 +1,122 @@
-# JetRover Adaptive Inspection
+<h1><img src="assets/logo.svg" width="40" height="40" align="middle" alt=""> JetRover Adaptive Inspection</h1>
 
-<img src="assets/logo.svg" width="58" alt="JetRover Adaptive Inspection logo">
+<img src="assets/jetrover-lab.jpg" width="245" align="right" alt="Tracked JetRover with a green arm, depth camera and gripper on a white background.">
 
-Camera viewpoint planning for local crack inspection inside steel box girders. An operator marks a crack and a nearby flat region in an RGB-D frame. The system estimates target geometry, searches for an imaging pose, checks the arm path and displays a 3D preview before operator-confirmed execution.
+**RGB-D viewpoint planning for crack inspection inside steel box girders**
 
-## First hardware demonstration
+An operator marks a crack and an adjacent patch of the same plate in an RGB-D image. The workbench reconstructs the target in 3D, searches for a camera pose that keeps the crack in frame, and checks the arm motion with MoveIt. After reviewing the motion in 3D, the operator can confirm it and capture a new camera frame.
 
-![Camera images before and after the first laboratory adjustment](assets/first-run-comparison.jpg)
+**中文简介**　本项目研究 JetRover 履带式移动机械臂在钢箱梁内部的视觉引导自适应成像，面向焊接连接处和横隔板开孔边缘等部位的局部表面裂纹。底盘停稳后，操作者框选裂纹及同一板面上的平整区域。程序利用 RGB-D 数据估计裂纹的空间位置、范围和板面朝向，搜索满足对准与入画要求的相机位姿，并检查关节限位和建模场景中的碰撞。操作者查看三维预览并确认后，系统执行调姿、停稳复拍并保存记录。
 
-[Before camera frame](assets/camera-before.jpg) · [After camera frame](assets/camera-after.jpg) · [Robot before](assets/robot-before.jpg) · [Robot after](assets/robot-after.jpg)
+目前已整理实桥模型中高、低两个工位的仿真，比较了 DLS、PINV 和 TRF 三种逆运动学方法，并记录了首次室内实机调姿与复拍。后续将在相同工况下对比固定姿态、人工调姿和自适应调姿，评价成像效果、任务成功率和耗时。
 
-## Run the offline example
+<br clear="both">
 
-Use Python 3.12. Tk is required for the desktop workbench.
+**[Hardware demonstration](#hardware-demonstration) · [Workflow](#workflow) · [Imaging metrics](#imaging-metrics) · [Simulation benchmark](#simulation-benchmark) · [Reproduction](#reproduction)**
+
+## Hardware demonstration
+
+![Two camera views of the crack coupon before and after the first successful laboratory adjustment](assets/first-run-comparison.jpg)
+
+The frames use the same crop of the workbench's camera viewport. The after frame shows the coupon following operator-confirmed arm motion in the first successful laboratory run.
+
+[Camera before](assets/camera-before.jpg) · [Camera after](assets/camera-after.jpg) · [Robot before](assets/robot-before.jpg) · [Robot after](assets/robot-after.jpg)
+
+## Workflow
+
+1. **Capture and select.** Freeze a stationary RGB-D frame. Mark the crack with the red region and a nearby flat patch on the same plate with the blue region. The hardware route checks that the frame has the required camera transform and measured joint feedback.
+2. **Reconstruct the target.** Back-project valid depth samples in the blue region using the camera intrinsics. Fit the plate with random sampling and refit its inliers by SVD. Intersect the red-region center and corner rays with the plate and express the resulting points and camera-facing normal in the robot base frame.
+3. **Search camera poses.** Use forward kinematics to evaluate candidate joint configurations. For a prescribed working distance, the nominal camera center lies on the target's camera-facing normal and the optical axis points back toward the target. With unrestricted distance, the hardware center-first mode prioritizes framing and reports the resulting working distance.
+4. **Check and preview the motion.** Evaluate the modeled collision scene, joint limits and imaging criteria. The hardware route also checks the joint interpolation used by the vendor controller. The preview displays the proposed arm motion, joint changes and estimated duration.
+5. **Execute and recapture.** Confirm the preview, recheck the current start and scene, and submit the motion. The hardware route uses measured endpoint feedback and a fresh camera frame. Simulation renders a recapture from the mock controller's readback pose.
+
+| | Ubuntu VM simulation | Physical JetRover |
+| --- | --- | --- |
+| RGB-D input | Aligned 640 × 480 images rendered from the local girder mesh | Camera frames, intrinsics and timestamped transforms. A bounded trial mode can use nominal vendor parameters |
+| Pose search | DLS, PINV or TRF on the common camera residual | DLS by default in both real planning entries. The center-first trial can accept oblique views |
+| Motion and feedback | MoveIt/OMPL and a ros2_control mock arm controller. The short chassis approach is TF playback | MoveIt for planning and modeled collision checks. The vendor controller moves the arm and supplies joint readback |
+| Result | Numerical endpoint metrics and synthetic recapture, with mock trajectory trials reported separately | Camera recapture and session logs, including motion request and endpoint status |
+
+Both routes share target geometry, camera kinematics and image metrics. Physical execution also depends on local commissioning, live feedback, the camera mount transform and the environment represented in the collision scene.
+
+## Imaging metrics
+
+![Camera center, optical axis, target, plate normal, aim error, incidence angle and working distance](assets/viewpoint-metrics.svg)
+
+| Metric | Definition | Controlled simulation criterion |
+| --- | --- | --- |
+| Aim error (°) | Angle between the optical axis and the ray from camera center **C** to target **P** | ≤ 3° |
+| Incidence angle (°) | Angle between the camera-facing plate normal at **P** and the ray from **P** to **C**. A value near zero is a near-normal view | ≤ 10° at the low station, ≤ 60° at the high station |
+| Working distance (mm) | Straight-line distance from **C** to **P** | Within the station's configured working-distance window |
+| Image margin (px) | Minimum distance from the projected crack ROI boundary to any image edge | ≥ 15 px |
+
+The original VM demonstration also required aim and incidence to improve by at least 8° and 3°, respectively. The controlled solver suite uses the endpoint criteria in the table. The unrestricted-distance hardware mode checks aim, centering, image margin and a front-facing view, then prefers lower incidence among acceptable poses.
+
+## Simulation benchmark
+
+The scenario uses a real-bridge-derived steel box girder and a 0.9-scale JetRover Tank model. The cracks are synthetic targets placed in the girder geometry.
+
+| High station | Low station |
+| :---: | :---: |
+| <img src="assets/sim-high-rviz.jpg" width="440" alt="High-station RViz view"> | <img src="assets/sim-low-rviz.jpg" width="440" alt="Low-station RViz view"> |
+| <img src="assets/sim-high-camera.png" width="440" alt="Simulated crack at the upper U-rib and diaphragm cutout"> | <img src="assets/sim-low-camera.png" width="440" alt="Simulated crack at the lower diaphragm seam"> |
+| Upper U-rib and diaphragm cutout · 37.87 × 2.00 mm · 250 mm approach | Diaphragm seam · 40.63 × 2.00 mm · 230 mm approach |
+| [High-station RViz video](assets/sim-high.mp4) | [Low-station RViz video](assets/sim-low.mp4) |
+
+### Example VM recaptures
+
+| Metric | Low station, initial → recapture | High station, initial → recapture |
+| --- | ---: | ---: |
+| Aim error (°) | 18.52 → 0.27 | 29.27 → 0.92 |
+| Incidence angle (°) | 6.17 → 1.39 | 63.97 → 52.88 |
+| Working distance (mm) | 294.4 → 288.4 | 405.2 → 509.7 |
+
+These figures come from two recorded VM demonstrations. The low station used manual ROI selection for a near-normal view. The high station used automatic ROI selection for a centered oblique view.
+
+### Inverse kinematics comparison
+
+The controlled suite combines the two stations with three starts per station: nominal, a 15 mm retreat, and a 30 mm retreat with a 0.035 rad joint-1 offset. All three solvers use the same camera residual, station settings, 16-start search setting and endpoint criteria. The suite optimizes the common station seeds and excludes direct acceptance of an unoptimized preset.
+
+| Solver | Numerical update and joint limits | Controlled endpoints with visible recapture | Earlier suite | Median controlled search time |
+| --- | --- | ---: | ---: | ---: |
+| **DLS** · damped least squares | Finite-difference Jacobian, damped normal equations, projected trials and backtracking | 6/6 | 4/6 | 3.37 s |
+| **PINV** · SVD pseudoinverse | Finite-difference Jacobian, truncated pseudoinverse, projected trials and backtracking | 6/6 | 4/6 | 2.29 s |
+| **TRF** · trust-region reflective | SciPy bounded least squares with a two-point Jacobian and joint bounds passed to the solver | 6/6 | 4/6 | 1.06 s |
+
+TRF had the shortest search time in each of the six controlled cases. All three solvers missed the two perturbed low-station cases in the earlier suite. Timings cover numerical candidate search, including solver-specific Jacobian evaluations and stopping rules. The two-task repeated timing experiment is recorded separately. Batched MoveIt trajectory success and physical runtime remain unmeasured in this comparison.
+
+[Protocol and outcomes](experiments/two-station-ik/README.md) · [36 case–solver records](experiments/two-station-ik/results.csv) · [Repeated timing on two archived tasks](experiments/two-station-ik/archived-task-timing.json)
+
+## Reproduction
+
+| Route | Requirements | Result |
+| --- | --- | --- |
+| Offline RGB-D replay and tests | Python 3.12. Tk for the optional GUI | Camera-frame reconstruction of the included sample and 37 offline or mocked checks |
+| Historical two-station benchmark | Python and local prepared geometry, station settings and camera chain | Six cases per solver and a separate two-task timing run |
+| VM mock motion | Ubuntu 22.04, ROS 2 Humble, MoveIt, RViz, Hiwonder overlay and local benchmark inputs | Motion and joint readback through the mock controller |
+| Physical robot | Tracked JetRover, Ubuntu 22.04, ROS 2 Humble, vendor workspace and local commissioning | Operator-confirmed adaptive capture and session export |
+
+Run the bundled offline example from the repository root.
 
 ```bash
 python -m pip install -r requirements-offline.txt
 python tools/analyze_recording.py samples/replay/selection.json --assumed-scale 0.001
-python inspection_workbench.py --replay samples/replay/selection.json
+python -m unittest discover -s tests -v
 ```
 
-The included capture supports camera-frame inspection. [Hardware deployment](docs/hardware.md) covers ROS 2 Humble, the installed vendor workspace and local commissioning.
+To open the recorded frame in the desktop workbench, use `python inspection_workbench.py --replay samples/replay/selection.json`. Offline reconstruction uses the declared depth scale and stays in the camera frame.
 
-## Steel Box Girder — Two-Station Benchmark
+[Hardware deployment](docs/hardware.md) · [Simulation commands and input format](docs/simulation.md) · [Bridge model and vendor configuration sources](docs/third-party.md)
 
-<p>
-  <img src="assets/sim-high-rviz.jpg" width="48%" alt="High-station RViz view">
-  <img src="assets/sim-low-rviz.jpg" width="48%" alt="Low-station RViz view">
-</p>
+## Repository map
 
-- High station · [RViz video](assets/sim-high.mp4) · [camera output](assets/sim-high-camera.png)
-- Low station · [RViz video](assets/sim-low.mp4) · [camera output](assets/sim-low-camera.png)
+| Path | Contents |
+| --- | --- |
+| `inspection/` | Target geometry, kinematics, imaging metrics, feedback and execution checks |
+| `tools/`, `config/` | Entry points, vendor integration and runtime settings |
+| `scenes/girder/left_trial/` | High- and low-station virtual camera and mock motion harness |
+| `samples/replay/` | Minimal RGB-D recording for offline use |
+| `experiments/two-station-ik/` | Trial protocol, historical results and timings |
+| `tests/`, `.github/workflows/` | Offline and mocked regression checks |
 
-The real-bridge model benchmark compares damped least squares (DLS), the SVD pseudoinverse (PINV) and trust-region reflective least squares (TRF). The controlled run found a numerical endpoint for all three methods in six cases. The earlier run found endpoints in four cases per method. [Results and protocol](experiments/two-station-ik/README.md) · [Simulation setup](docs/simulation.md) · [Upstream sources](docs/third-party.md)
-
-## Repository layout
-
-- `inspection/` holds geometry, kinematics, capture and motion checks.
-- `tools/` and `config/` hold command entry points and runtime settings.
-- `scenes/girder/` holds the two-station simulation harness.
-- `samples/` holds one RGB-D replay. `experiments/` holds the benchmark records.
-- `tests/` holds offline and mocked regression tests.
-
-The hardware images document one successful internal baseline run. The public candidate has offline replay and mocked execution checks. End-to-end runs of this candidate on a physical robot and of the Ubuntu MoveIt mock route are pending.
+The first hardware demonstration used the internal laboratory baseline. The GitHub candidate has passed the offline checks and the historical numerical benchmark has been rerun with its local inputs. End-to-end Ubuntu MoveIt mock and physical robot runs of the GitHub candidate are pending.
