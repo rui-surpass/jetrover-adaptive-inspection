@@ -1,0 +1,266 @@
+{
+  "scope": "Offline IK endpoints; no MoveIt trajectory or physical execution",
+  "starts": 16,
+  "timing_repeats": 3,
+  "stations": {
+    "low": {
+      "archive": "left_trial_20261203_104630",
+      "start_joints": {
+        "joint2": 0.3459762424053426,
+        "joint3": 1.5750137162914906,
+        "joint5": -0.0006967295818030835,
+        "joint1": -1.353017478467027,
+        "joint4": -0.3419009194522066,
+        "r_joint": 0.5
+      },
+      "archived_fk_max_abs_error": 0.0,
+      "before": {
+        "distance_m": 0.29439572754944987,
+        "distance_error_m": 0.07939572754944987,
+        "aim_error_deg": 18.523671514414982,
+        "incidence_deg": 6.169050281611727,
+        "margin_px": 106.0000000000001,
+        "accepted": false
+      },
+      "results": {
+        "dls": {
+          "median_ms": 3541.560900004697,
+          "timing_ms": [
+            3551.2717999954475,
+            3539.753600001859,
+            3541.560900004697
+          ],
+          "candidates": 15,
+          "accepted_numerical": 1,
+          "first_numerical": {
+            "source": "station_optimized",
+            "search_distance_m": 0.215,
+            "max_joint_change_deg": 10.848323283459477,
+            "metrics": {
+              "distance_m": 0.288475014773878,
+              "distance_error_m": 0.073475014773878,
+              "aim_error_deg": 0.025120710189494532,
+              "incidence_deg": 1.474889989858605,
+              "margin_px": 215.0838480394272,
+              "accepted": true
+            }
+          },
+          "first_accepted": {
+            "source": "station_optimized",
+            "search_distance_m": 0.215,
+            "max_joint_change_deg": 10.848323283459477,
+            "metrics": {
+              "distance_m": 0.288475014773878,
+              "distance_error_m": 0.073475014773878,
+              "aim_error_deg": 0.025120710189494532,
+              "incidence_deg": 1.474889989858605,
+              "margin_px": 215.0838480394272,
+              "accepted": true
+            }
+          }
+        },
+        "pinv": {
+          "median_ms": 2086.200199999439,
+          "timing_ms": [
+            2031.7725999993854,
+            2100.2417000054265,
+            2086.200199999439
+          ],
+          "candidates": 15,
+          "accepted_numerical": 1,
+          "first_numerical": {
+            "source": "station_optimized",
+            "search_distance_m": 0.215,
+            "max_joint_change_deg": 10.848323361065903,
+            "metrics": {
+              "distance_m": 0.28847501971256034,
+              "distance_error_m": 0.07347501971256035,
+              "aim_error_deg": 0.025120576420435324,
+              "incidence_deg": 1.474890050551602,
+              "margin_px": 215.0838484059712,
+              "accepted": true
+            }
+          },
+          "first_accepted": {
+            "source": "station_optimized",
+            "search_distance_m": 0.215,
+            "max_joint_change_deg": 10.848323361065903,
+            "metrics": {
+              "distance_m": 0.28847501971256034,
+              "distance_error_m": 0.07347501971256035,
+              "aim_error_deg": 0.025120576420435324,
+              "incidence_deg": 1.474890050551602,
+              "margin_px": 215.0838484059712,
+              "accepted": true
+            }
+          }
+        },
+        "trf": {
+          "median_ms": 665.7105999984196,
+          "timing_ms": [
+            668.952599997283,
+            665.7105999984196,
+            640.0856999971438
+          ],
+          "candidates": 8,
+          "accepted_numerical": 1,
+          "first_numerical": {
+            "source": "station_optimized",
+            "search_distance_m": 0.215,
+            "max_joint_change_deg": 10.84832336016513,
+            "metrics": {
+              "distance_m": 0.2884750188490538,
+              "distance_error_m": 0.0734750188490538,
+              "aim_error_deg": 0.02512057804539997,
+              "incidence_deg": 1.474890049982932,
+              "margin_px": 215.0838483329024,
+              "accepted": true
+            }
+          },
+          "first_accepted": {
+            "source": "station_optimized",
+            "search_distance_m": 0.215,
+            "max_joint_change_deg": 10.84832336016513,
+            "metrics": {
+              "distance_m": 0.2884750188490538,
+              "distance_error_m": 0.0734750188490538,
+              "aim_error_deg": 0.02512057804539997,
+              "incidence_deg": 1.474890049982932,
+              "margin_px": 215.0838483329024,
+              "accepted": true
+            }
+          }
+        }
+      }
+    },
+    "high": {
+      "archive": "left_trial_20261203_085803",
+      "start_joints": {
+        "joint1": 0.00498280568240006,
+        "joint2": -0.656497241418501,
+        "joint3": 0.5816265392483938,
+        "joint4": 0.8648305203604879,
+        "joint5": 0.0
+      },
+      "archived_fk_max_abs_error": 0.00019860827892379928,
+      "before": {
+        "distance_m": 0.4052842407420948,
+        "distance_error_m": 0.0847157592579052,
+        "aim_error_deg": 29.24975117984536,
+        "incidence_deg": 63.9682102785516,
+        "margin_px": 25.125956837255693,
+        "accepted": false
+      },
+      "results": {
+        "dls": {
+          "median_ms": 3352.816899998288,
+          "timing_ms": [
+            3335.417200003576,
+            3352.816899998288,
+            3478.4207999982755
+          ],
+          "candidates": 2,
+          "accepted_numerical": 1,
+          "first_numerical": {
+            "source": "station_optimized",
+            "search_distance_m": 0.49,
+            "max_joint_change_deg": 58.0812865743095,
+            "metrics": {
+              "distance_m": 0.5097146908794536,
+              "distance_error_m": 0.019714690879453656,
+              "aim_error_deg": 0.9038858540453388,
+              "incidence_deg": 52.8803926131104,
+              "margin_px": 222.04364826290237,
+              "accepted": true
+            }
+          },
+          "first_accepted": {
+            "source": "station_optimized",
+            "search_distance_m": 0.49,
+            "max_joint_change_deg": 58.0812865743095,
+            "metrics": {
+              "distance_m": 0.5097146908794536,
+              "distance_error_m": 0.019714690879453656,
+              "aim_error_deg": 0.9038858540453388,
+              "incidence_deg": 52.8803926131104,
+              "margin_px": 222.04364826290237,
+              "accepted": true
+            }
+          }
+        },
+        "pinv": {
+          "median_ms": 2393.8606000010623,
+          "timing_ms": [
+            2391.1421000011615,
+            2393.8606000010623,
+            2430.5001000029733
+          ],
+          "candidates": 2,
+          "accepted_numerical": 1,
+          "first_numerical": {
+            "source": "station_optimized",
+            "search_distance_m": 0.49,
+            "max_joint_change_deg": 58.081055612818616,
+            "metrics": {
+              "distance_m": 0.509515301589757,
+              "distance_error_m": 0.019515301589757006,
+              "aim_error_deg": 0.9038832048844079,
+              "incidence_deg": 52.88059729591478,
+              "margin_px": 222.0537977873011,
+              "accepted": true
+            }
+          },
+          "first_accepted": {
+            "source": "station_optimized",
+            "search_distance_m": 0.49,
+            "max_joint_change_deg": 58.081055612818616,
+            "metrics": {
+              "distance_m": 0.509515301589757,
+              "distance_error_m": 0.019515301589757006,
+              "aim_error_deg": 0.9038832048844079,
+              "incidence_deg": 52.88059729591478,
+              "margin_px": 222.0537977873011,
+              "accepted": true
+            }
+          }
+        },
+        "trf": {
+          "median_ms": 1721.0089000000153,
+          "timing_ms": [
+            1720.4026999970665,
+            1721.0089000000153,
+            1723.3482000010554
+          ],
+          "candidates": 2,
+          "accepted_numerical": 1,
+          "first_numerical": {
+            "source": "station_optimized",
+            "search_distance_m": 0.49,
+            "max_joint_change_deg": 58.0829741482309,
+            "metrics": {
+              "distance_m": 0.5117239843935306,
+              "distance_error_m": 0.021723984393530626,
+              "aim_error_deg": 0.9024555901516964,
+              "incidence_deg": 52.87982115246627,
+              "margin_px": 222.02404384411932,
+              "accepted": true
+            }
+          },
+          "first_accepted": {
+            "source": "station_optimized",
+            "search_distance_m": 0.49,
+            "max_joint_change_deg": 58.0829741482309,
+            "metrics": {
+              "distance_m": 0.5117239843935306,
+              "distance_error_m": 0.021723984393530626,
+              "aim_error_deg": 0.9024555901516964,
+              "incidence_deg": 52.87982115246627,
+              "margin_px": 222.02404384411932,
+              "accepted": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

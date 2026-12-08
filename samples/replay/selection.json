@@ -1,0 +1,91 @@
+{
+  "source": "ros_camera",
+  "rgb_topic": "/depth_cam/rgb/image_raw",
+  "rgb_frame": "depth_cam_color_optical_frame",
+  "rgb_stamp": 1769498929.386535,
+  "camera_info": {
+    "K": [
+      359.7605895996094,
+      0.0,
+      318.1787109375,
+      0.0,
+      359.7605895996094,
+      178.24822998046875,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "P": [
+      359.7605895996094,
+      0.0,
+      318.1787109375,
+      0.0,
+      0.0,
+      359.7605895996094,
+      178.24822998046875,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "R": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "D": [
+      -0.015907566994428635,
+      0.002481223316863179,
+      4.000537228421308e-05,
+      -7.581780664622784e-06,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "distortion_model": "rational_polynomial",
+    "frame_id": "depth_cam_color_optical_frame",
+    "width": 640,
+    "height": 360,
+    "stamp": 1769498929.386535
+  },
+  "input_rectification": "unverified",
+  "depth_topic": "/depth_cam/depth/image_raw",
+  "depth_stamp": 1769498929.409156,
+  "depth_frame": "depth_cam_color_optical_frame",
+  "depth_encoding": "16UC1",
+  "pair_delta_s": 0.02262115478515625,
+  "depth_scale_m": null,
+  "camera_info_matches_rgb": true,
+  "frozen_at_unix": 1769498929.5911317,
+  "schema": "inspection-roi-capture-v1",
+  "image_size": [
+    640,
+    360
+  ],
+  "target_roi_xywh": [
+    266,
+    119,
+    55,
+    51
+  ],
+  "plane_roi_xywh": [
+    372,
+    139,
+    52,
+    49
+  ],
+  "depth_available": true,
+  "alignment_verified": false,
+  "geometry_ready": false,
+  "robot_motion_requested": false,
+  "note": "Capture only. Pixel boxes do not establish coplanarity, aligned depth, calibration or a robot target.",
+  "replay_only": true
+}

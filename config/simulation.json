@@ -1,0 +1,15 @@
+{
+  "mode": "simulation",
+  "group": "arm",
+  "base_frame": "base_link",
+  "camera_frame": "depth_cam_frame",
+  "camera_frame_status": "Vendor simulation frame only. Physical RGB optical origin and extrinsics must be calibrated before real use.",
+  "joint_names": ["joint1", "joint2", "joint3", "joint4", "joint5"],
+  "joint_state_topic": "/joint_states",
+  "fk_service": "/compute_fk",
+  "validity_service": "/check_state_validity",
+  "scene_service": "/apply_planning_scene",
+  "plan_service": "/plan_kinematic_path",
+  "execute_action": "/execute_trajectory",
+  "search_starts": 24
+}

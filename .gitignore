@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv/
+runs/
+outputs/
+benchmark-inputs/
+*.zip
+*.blend
+*.npz

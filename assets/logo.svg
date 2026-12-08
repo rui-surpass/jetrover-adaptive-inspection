@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">JetRover Adaptive Inspection</title>
+  <rect x="1" y="1" width="126" height="126" rx="27" fill="#F4F3EF"/>
+  <path fill="#222222" d="M24 36h80v12H83L54 91H37l29-43H24z"/>
+  <path fill="#222222" d="M104 92H72l8-12h24z"/>
+  <circle cx="96" cy="61" r="6" fill="#222222"/>
+</svg>

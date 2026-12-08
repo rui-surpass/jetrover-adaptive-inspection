@@ -1,0 +1,4 @@
+# Use the vendor Ubuntu packages. Do not pip-upgrade ROS's system Python.
+numpy>=1.21,<2
+Pillow>=8.4
+# tkinter is provided by Ubuntu python3-tk, not pip.

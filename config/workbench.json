@@ -1,0 +1,6 @@
+{
+  "camera": {"rgb_topic":"/depth_cam/rgb/image_raw","depth_topic":"/depth_cam/depth/image_raw","info_topic":"/depth_cam/rgb/camera_info","base_frame":"base_link","depth_scale_m":0.001,"depth_scale_verified":false,"raw_model_verified":false,"alignment_verified":false,"rectified":false,"transform_verified":false},
+  "imaging":{"distance_m":0.22,"distance_tolerance_m":0.008,"aim_tolerance_deg":3.0,"incidence_tolerance_deg":8.0,"min_margin_px":15.0},
+  "quality":{"min_depth_m":0.05,"max_depth_m":2.0,"min_valid_fraction":0.6,"min_inlier_fraction":0.8,"plane_threshold_m":0.003,"max_plane_rms_m":0.002},
+  "note":"Camera scale and verification flags are placeholders until measured on real hardware. True only after physical verification. Real execution is unavailable."
+}

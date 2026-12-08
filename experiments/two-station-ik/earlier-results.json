@@ -1,0 +1,792 @@
+{
+  "scope": "Synthetic camera and offline IK with endpoint recapture",
+  "starts": 16,
+  "tests": [
+    {
+      "case": "nominal",
+      "station": "low",
+      "extra_retreat_m": 0.0,
+      "start_joints": {
+        "joint1": -1.3538492787928007,
+        "joint2": 0.34733431921152275,
+        "joint3": 1.573509181266505,
+        "joint4": -0.3429258420503599,
+        "joint5": 0.0
+      },
+      "before": {
+        "distance_m": 0.29423257328880914,
+        "distance_error_m": 0.07923257328880914,
+        "aim_error_deg": 18.426660181229366,
+        "incidence_deg": 6.121804286445447,
+        "margin_px": 106.99999999999997,
+        "accepted": false
+      },
+      "results": {
+        "dls": {
+          "median_ms": 3484.9319999993895,
+          "timing_ms": [
+            3484.9319999993895
+          ],
+          "candidates": 13,
+          "accepted_numerical": 1,
+          "first_numerical": {
+            "source": "station_optimized",
+            "search_distance_m": 0.215,
+            "max_joint_change_deg": 10.788694719976252,
+            "joints": {
+              "joint1": -1.542147523648914,
+              "joint2": 0.34302437343075043,
+              "joint3": 1.570422873984763,
+              "joint4": -0.34238382082450325,
+              "joint5": 0.0
+            },
+            "metrics": {
+              "distance_m": 0.288443334676512,
+              "distance_error_m": 0.07344333467651201,
+              "aim_error_deg": 0.025309443156119948,
+              "incidence_deg": 1.4865099547963134,
+              "margin_px": 215.08012359002203,
+              "accepted": true
+            }
+          },
+          "first_accepted": {
+            "source": "station_optimized",
+            "search_distance_m": 0.215,
+            "max_joint_change_deg": 10.788694719976252,
+            "joints": {
+              "joint1": -1.542147523648914,
+              "joint2": 0.34302437343075043,
+              "joint3": 1.570422873984763,
+              "joint4": -0.34238382082450325,
+              "joint5": 0.0
+            },
+            "metrics": {
+              "distance_m": 0.288443334676512,
+              "distance_error_m": 0.07344333467651201,
+              "aim_error_deg": 0.025309443156119948,
+              "incidence_deg": 1.4865099547963134,
+              "margin_px": 215.08012359002203,
+              "accepted": true
+            }
+          },
+          "recapture": "visible"
+        },
+        "pinv": {
+          "median_ms": 1957.091500000388,
+          "timing_ms": [
+            1957.091500000388
+          ],
+          "candidates": 14,
+          "accepted_numerical": 1,
+          "first_numerical": {
+            "source": "station_optimized",
+            "search_distance_m": 0.215,
+            "max_joint_change_deg": 10.788694797380877,
+            "joints": {
+              "joint1": -1.5421475249998795,
+              "joint2": 0.3430243334025827,
+              "joint3": 1.5704229363851974,
+              "joint4": -0.3423838458081107,
+              "joint5": 0.0
+            },
+            "metrics": {
+              "distance_m": 0.288443340061677,
+              "distance_error_m": 0.07344334006167699,
+              "aim_error_deg": 0.0253093096645631,
+              "incidence_deg": 1.4865100136072373,
+              "margin_px": 215.08012399579644,
+              "accepted": true
+            }
+          },
+          "first_accepted": {
+            "source": "station_optimized",
+            "search_distance_m": 0.215,
+            "max_joint_change_deg": 10.788694797380877,
+            "joints": {
+              "joint1": -1.5421475249998795,
+              "joint2": 0.3430243334025827,
+              "joint3": 1.5704229363851974,
+              "joint4": -0.3423838458081107,
+              "joint5": 0.0
+            },
+            "metrics": {
+              "distance_m": 0.288443340061677,
+              "distance_error_m": 0.07344334006167699,
+              "aim_error_deg": 0.0253093096645631,
+              "incidence_deg": 1.4865100136072373,
+              "margin_px": 215.08012399579644,
+              "accepted": true
+            }
+          },
+          "recapture": "visible"
+        },
+        "trf": {
+          "median_ms": 650.7830999980797,
+          "timing_ms": [
+            650.7830999980797
+          ],
+          "candidates": 7,
+          "accepted_numerical": 1,
+          "first_numerical": {
+            "source": "station_optimized",
+            "search_distance_m": 0.215,
+            "max_joint_change_deg": 10.788694797910528,
+            "joints": {
+              "joint1": -1.5421475250091237,
+              "joint2": 0.3430243367237693,
+              "joint3": 1.5704229312267584,
+              "joint4": -0.34238384376791964,
+              "joint5": 0.0
+            },
+            "metrics": {
+              "distance_m": 0.28844333961622176,
+              "distance_error_m": 0.07344333961622176,
+              "aim_error_deg": 0.025309308829338635,
+              "incidence_deg": 1.4865100137310678,
+              "margin_px": 215.08012395696488,
+              "accepted": true
+            }
+          },
+          "first_accepted": {
+            "source": "station_optimized",
+            "search_distance_m": 0.215,
+            "max_joint_change_deg": 10.788694797910528,
+            "joints": {
+              "joint1": -1.5421475250091237,
+              "joint2": 0.3430243367237693,
+              "joint3": 1.5704229312267584,
+              "joint4": -0.34238384376791964,
+              "joint5": 0.0
+            },
+            "metrics": {
+              "distance_m": 0.28844333961622176,
+              "distance_error_m": 0.07344333961622176,
+              "aim_error_deg": 0.025309308829338635,
+              "incidence_deg": 1.4865100137310678,
+              "margin_px": 215.08012395696488,
+              "accepted": true
+            }
+          },
+          "recapture": "visible"
+        }
+      }
+    },
+    {
+      "case": "retreat",
+      "station": "low",
+      "extra_retreat_m": 0.015,
+      "start_joints": {
+        "joint1": -1.3538492787928007,
+        "joint2": 0.34733431921152275,
+        "joint3": 1.573509181266505,
+        "joint4": -0.3429258420503599,
+        "joint5": 0.0
+      },
+      "before": {
+        "distance_m": 0.2929215928559855,
+        "distance_error_m": 0.07792159285598552,
+        "aim_error_deg": 15.037270233107662,
+        "incidence_deg": 2.731853847937273,
+        "margin_px": 137.99999999999991,
+        "accepted": false
+      },
+      "results": {
+        "dls": {
+          "median_ms": 3516.615099993942,
+          "timing_ms": [
+            3516.615099993942
+          ],
+          "candidates": 16,
+          "accepted_numerical": 0,
+          "first_numerical": null,
+          "first_accepted": null,
+          "recapture": "no_accepted_endpoint"
+        },
+        "pinv": {
+          "median_ms": 2386.345799997798,
+          "timing_ms": [
+            2386.345799997798
+          ],
+          "candidates": 16,
+          "accepted_numerical": 0,
+          "first_numerical": null,
+          "first_accepted": null,
+          "recapture": "no_accepted_endpoint"
+        },
+        "trf": {
+          "median_ms": 656.5298000059556,
+          "timing_ms": [
+            656.5298000059556
+          ],
+          "candidates": 7,
+          "accepted_numerical": 0,
+          "first_numerical": null,
+          "first_accepted": null,
+          "recapture": "no_accepted_endpoint"
+        }
+      }
+    },
+    {
+      "case": "offset",
+      "station": "low",
+      "extra_retreat_m": 0.03,
+      "start_joints": {
+        "joint1": -1.3188492787928006,
+        "joint2": 0.34733431921152275,
+        "joint3": 1.573509181266505,
+        "joint4": -0.3429258420503599,
+        "joint5": 0.0
+      },
+      "before": {
+        "distance_m": 0.29435767518595557,
+        "distance_error_m": 0.07935767518595557,
+        "aim_error_deg": 15.472564032368988,
+        "incidence_deg": 1.162588370402078,
+        "margin_px": 133.99999999999997,
+        "accepted": false
+      },
+      "results": {
+        "dls": {
+          "median_ms": 3652.1043999964604,
+          "timing_ms": [
+            3652.1043999964604
+          ],
+          "candidates": 16,
+          "accepted_numerical": 0,
+          "first_numerical": null,
+          "first_accepted": null,
+          "recapture": "no_accepted_endpoint"
+        },
+        "pinv": {
+          "median_ms": 1940.626700001303,
+          "timing_ms": [
+            1940.626700001303
+          ],
+          "candidates": 10,
+          "accepted_numerical": 0,
+          "first_numerical": null,
+          "first_accepted": null,
+          "recapture": "no_accepted_endpoint"
+        },
+        "trf": {
+          "median_ms": 676.6852999935509,
+          "timing_ms": [
+            676.6852999935509
+          ],
+          "candidates": 7,
+          "accepted_numerical": 0,
+          "first_numerical": null,
+          "first_accepted": null,
+          "recapture": "no_accepted_endpoint"
+        }
+      }
+    },
+    {
+      "case": "nominal",
+      "station": "high",
+      "extra_retreat_m": 0.0,
+      "start_joints": {
+        "joint1": 0.00498280568240006,
+        "joint2": -0.656497241418501,
+        "joint3": 0.5816265392483938,
+        "joint4": 0.8648305203604879,
+        "joint5": 0.0
+      },
+      "before": {
+        "distance_m": 0.40576617578286445,
+        "distance_error_m": 0.08423382421713554,
+        "aim_error_deg": 29.230687350850722,
+        "incidence_deg": 64.00144307495557,
+        "margin_px": 25.000000000000036,
+        "accepted": false
+      },
+      "results": {
+        "dls": {
+          "median_ms": 3460.4010000039125,
+          "timing_ms": [
+            3460.4010000039125
+          ],
+          "candidates": 1,
+          "accepted_numerical": 1,
+          "first_numerical": {
+            "source": "station_optimized",
+            "search_distance_m": 0.49,
+            "max_joint_change_deg": 58.051703951527884,
+            "joints": {
+              "joint1": -1.008210564664764,
+              "joint2": -0.7906862415600007,
+              "joint3": 0.024859509001297096,
+              "joint4": 1.5705766124051916,
+              "joint5": 0.0
+            },
+            "metrics": {
+              "distance_m": 0.5102518010675133,
+              "distance_error_m": 0.020251801067513342,
+              "aim_error_deg": 0.9051002790842644,
+              "incidence_deg": 52.92028182574961,
+              "margin_px": 221.75498097427504,
+              "accepted": true
+            }
+          },
+          "first_accepted": {
+            "source": "station_optimized",
+            "search_distance_m": 0.49,
+            "max_joint_change_deg": 58.051703951527884,
+            "joints": {
+              "joint1": -1.008210564664764,
+              "joint2": -0.7906862415600007,
+              "joint3": 0.024859509001297096,
+              "joint4": 1.5705766124051916,
+              "joint5": 0.0
+            },
+            "metrics": {
+              "distance_m": 0.5102518010675133,
+              "distance_error_m": 0.020251801067513342,
+              "aim_error_deg": 0.9051002790842644,
+              "incidence_deg": 52.92028182574961,
+              "margin_px": 221.75498097427504,
+              "accepted": true
+            }
+          },
+          "recapture": "visible"
+        },
+        "pinv": {
+          "median_ms": 2437.385900004301,
+          "timing_ms": [
+            2437.385900004301
+          ],
+          "candidates": 1,
+          "accepted_numerical": 1,
+          "first_numerical": {
+            "source": "station_optimized",
+            "search_distance_m": 0.49,
+            "max_joint_change_deg": 58.05146627464395,
+            "joints": {
+              "joint1": -1.0082064164205837,
+              "joint2": -0.7898295058191198,
+              "joint3": 0.02487158133679547,
+              "joint4": 1.5697407647880894,
+              "joint5": 0.0
+            },
+            "metrics": {
+              "distance_m": 0.5100493579596456,
+              "distance_error_m": 0.020049357959645575,
+              "aim_error_deg": 0.9050916325145674,
+              "incidence_deg": 52.92049748901133,
+              "margin_px": 221.76558270787865,
+              "accepted": true
+            }
+          },
+          "first_accepted": {
+            "source": "station_optimized",
+            "search_distance_m": 0.49,
+            "max_joint_change_deg": 58.05146627464395,
+            "joints": {
+              "joint1": -1.0082064164205837,
+              "joint2": -0.7898295058191198,
+              "joint3": 0.02487158133679547,
+              "joint4": 1.5697407647880894,
+              "joint5": 0.0
+            },
+            "metrics": {
+              "distance_m": 0.5100493579596456,
+              "distance_error_m": 0.020049357959645575,
+              "aim_error_deg": 0.9050916325145674,
+              "incidence_deg": 52.92049748901133,
+              "margin_px": 221.76558270787865,
+              "accepted": true
+            }
+          },
+          "recapture": "visible"
+        },
+        "trf": {
+          "median_ms": 1673.6948999969172,
+          "timing_ms": [
+            1673.6948999969172
+          ],
+          "candidates": 1,
+          "accepted_numerical": 1,
+          "first_numerical": {
+            "source": "station_optimized",
+            "search_distance_m": 0.49,
+            "max_joint_change_deg": 58.05346628878286,
+            "joints": {
+              "joint1": -1.008241323252394,
+              "joint2": -0.7995136704188197,
+              "joint3": 0.024807364799482482,
+              "joint4": 1.5792439142259287,
+              "joint5": 0.0
+            },
+            "metrics": {
+              "distance_m": 0.5123233029483069,
+              "distance_error_m": 0.022323302948306867,
+              "aim_error_deg": 0.9036503693696071,
+              "incidence_deg": 52.91965579456434,
+              "margin_px": 221.73460180837213,
+              "accepted": true
+            }
+          },
+          "first_accepted": {
+            "source": "station_optimized",
+            "search_distance_m": 0.49,
+            "max_joint_change_deg": 58.05346628878286,
+            "joints": {
+              "joint1": -1.008241323252394,
+              "joint2": -0.7995136704188197,
+              "joint3": 0.024807364799482482,
+              "joint4": 1.5792439142259287,
+              "joint5": 0.0
+            },
+            "metrics": {
+              "distance_m": 0.5123233029483069,
+              "distance_error_m": 0.022323302948306867,
+              "aim_error_deg": 0.9036503693696071,
+              "incidence_deg": 52.91965579456434,
+              "margin_px": 221.73460180837213,
+              "accepted": true
+            }
+          },
+          "recapture": "visible"
+        }
+      }
+    },
+    {
+      "case": "retreat",
+      "station": "high",
+      "extra_retreat_m": 0.015,
+      "start_joints": {
+        "joint1": 0.00498280568240006,
+        "joint2": -0.656497241418501,
+        "joint3": 0.5816265392483938,
+        "joint4": 0.8648305203604879,
+        "joint5": 0.0
+      },
+      "before": {
+        "distance_m": 0.4124255209925797,
+        "distance_error_m": 0.07757447900742032,
+        "aim_error_deg": 28.025617682779604,
+        "incidence_deg": 64.44654181554058,
+        "margin_px": 33.00000000000002,
+        "accepted": false
+      },
+      "results": {
+        "dls": {
+          "median_ms": 3524.286199994094,
+          "timing_ms": [
+            3524.286199994094
+          ],
+          "candidates": 1,
+          "accepted_numerical": 1,
+          "first_numerical": {
+            "source": "station_optimized",
+            "search_distance_m": 0.49,
+            "max_joint_change_deg": 54.972490567643305,
+            "joints": {
+              "joint1": -0.9544681527445021,
+              "joint2": -0.7935077357207034,
+              "joint3": 0.02738680033897584,
+              "joint4": 1.58199727216607,
+              "joint5": 0.0
+            },
+            "metrics": {
+              "distance_m": 0.5159081179565801,
+              "distance_error_m": 0.0259081179565801,
+              "aim_error_deg": 0.9389081440612498,
+              "incidence_deg": 54.07952570791207,
+              "margin_px": 222.68505051477115,
+              "accepted": true
+            }
+          },
+          "first_accepted": {
+            "source": "station_optimized",
+            "search_distance_m": 0.49,
+            "max_joint_change_deg": 54.972490567643305,
+            "joints": {
+              "joint1": -0.9544681527445021,
+              "joint2": -0.7935077357207034,
+              "joint3": 0.02738680033897584,
+              "joint4": 1.58199727216607,
+              "joint5": 0.0
+            },
+            "metrics": {
+              "distance_m": 0.5159081179565801,
+              "distance_error_m": 0.0259081179565801,
+              "aim_error_deg": 0.9389081440612498,
+              "incidence_deg": 54.07952570791207,
+              "margin_px": 222.68505051477115,
+              "accepted": true
+            }
+          },
+          "recapture": "visible"
+        },
+        "pinv": {
+          "median_ms": 2417.0788999981596,
+          "timing_ms": [
+            2417.0788999981596
+          ],
+          "candidates": 1,
+          "accepted_numerical": 1,
+          "first_numerical": {
+            "source": "station_optimized",
+            "search_distance_m": 0.49,
+            "max_joint_change_deg": 54.97243372889096,
+            "joints": {
+              "joint1": -0.9544671607211311,
+              "joint2": -0.793076151137088,
+              "joint3": 0.02739145398253652,
+              "joint4": 1.581568122018748,
+              "joint5": 0.0
+            },
+            "metrics": {
+              "distance_m": 0.5158067649719518,
+              "distance_error_m": 0.02580676497195178,
+              "aim_error_deg": 0.9390429394181605,
+              "incidence_deg": 54.079492627560484,
+              "margin_px": 222.6833362118054,
+              "accepted": true
+            }
+          },
+          "first_accepted": {
+            "source": "station_optimized",
+            "search_distance_m": 0.49,
+            "max_joint_change_deg": 54.97243372889096,
+            "joints": {
+              "joint1": -0.9544671607211311,
+              "joint2": -0.793076151137088,
+              "joint3": 0.02739145398253652,
+              "joint4": 1.581568122018748,
+              "joint5": 0.0
+            },
+            "metrics": {
+              "distance_m": 0.5158067649719518,
+              "distance_error_m": 0.02580676497195178,
+              "aim_error_deg": 0.9390429394181605,
+              "incidence_deg": 54.079492627560484,
+              "margin_px": 222.6833362118054,
+              "accepted": true
+            }
+          },
+          "recapture": "visible"
+        },
+        "trf": {
+          "median_ms": 1609.4092999992426,
+          "timing_ms": [
+            1609.4092999992426
+          ],
+          "candidates": 1,
+          "accepted_numerical": 1,
+          "first_numerical": {
+            "source": "station_optimized",
+            "search_distance_m": 0.49,
+            "max_joint_change_deg": 54.97259137186049,
+            "joints": {
+              "joint1": -0.9544699121099919,
+              "joint2": -0.7941660110584842,
+              "joint3": 0.027444480363836277,
+              "joint4": 1.5825887862427668,
+              "joint5": 0.0
+            },
+            "metrics": {
+              "distance_m": 0.5160550798789935,
+              "distance_error_m": 0.02605507987899347,
+              "aim_error_deg": 0.9387068024397418,
+              "incidence_deg": 54.079589040996005,
+              "margin_px": 222.6884722343538,
+              "accepted": true
+            }
+          },
+          "first_accepted": {
+            "source": "station_optimized",
+            "search_distance_m": 0.49,
+            "max_joint_change_deg": 54.97259137186049,
+            "joints": {
+              "joint1": -0.9544699121099919,
+              "joint2": -0.7941660110584842,
+              "joint3": 0.027444480363836277,
+              "joint4": 1.5825887862427668,
+              "joint5": 0.0
+            },
+            "metrics": {
+              "distance_m": 0.5160550798789935,
+              "distance_error_m": 0.02605507987899347,
+              "aim_error_deg": 0.9387068024397418,
+              "incidence_deg": 54.079589040996005,
+              "margin_px": 222.6884722343538,
+              "accepted": true
+            }
+          },
+          "recapture": "visible"
+        }
+      }
+    },
+    {
+      "case": "offset",
+      "station": "high",
+      "extra_retreat_m": 0.03,
+      "start_joints": {
+        "joint1": 0.03998280568239998,
+        "joint2": -0.656497241418501,
+        "joint3": 0.5816265392483938,
+        "joint4": 0.8648305203604879,
+        "joint5": 0.0
+      },
+      "before": {
+        "distance_m": 0.4194639663647649,
+        "distance_error_m": 0.07053603363523508,
+        "aim_error_deg": 27.922563674619393,
+        "incidence_deg": 65.27101766660374,
+        "margin_px": 31.00000000000001,
+        "accepted": false
+      },
+      "results": {
+        "dls": {
+          "median_ms": 3500.6667999987258,
+          "timing_ms": [
+            3500.6667999987258
+          ],
+          "candidates": 1,
+          "accepted_numerical": 1,
+          "first_numerical": {
+            "source": "station_optimized",
+            "search_distance_m": 0.49,
+            "max_joint_change_deg": 53.9916287864133,
+            "joints": {
+              "joint1": -0.9023488851550624,
+              "joint2": -0.7890005742658047,
+              "joint3": 0.030133417053417384,
+              "joint4": 1.5857971416615322,
+              "joint5": 0.0
+            },
+            "metrics": {
+              "distance_m": 0.5212987336793611,
+              "distance_error_m": 0.03129873367936109,
+              "aim_error_deg": 0.960787941548091,
+              "incidence_deg": 55.329300368213815,
+              "margin_px": 223.9813521729851,
+              "accepted": true
+            }
+          },
+          "first_accepted": {
+            "source": "station_optimized",
+            "search_distance_m": 0.49,
+            "max_joint_change_deg": 53.9916287864133,
+            "joints": {
+              "joint1": -0.9023488851550624,
+              "joint2": -0.7890005742658047,
+              "joint3": 0.030133417053417384,
+              "joint4": 1.5857971416615322,
+              "joint5": 0.0
+            },
+            "metrics": {
+              "distance_m": 0.5212987336793611,
+              "distance_error_m": 0.03129873367936109,
+              "aim_error_deg": 0.960787941548091,
+              "incidence_deg": 55.329300368213815,
+              "margin_px": 223.9813521729851,
+              "accepted": true
+            }
+          },
+          "recapture": "visible"
+        },
+        "pinv": {
+          "median_ms": 2449.973200004024,
+          "timing_ms": [
+            2449.973200004024
+          ],
+          "candidates": 1,
+          "accepted_numerical": 1,
+          "first_numerical": {
+            "source": "station_optimized",
+            "search_distance_m": 0.49,
+            "max_joint_change_deg": 53.99162885473622,
+            "joints": {
+              "joint1": -0.9023488863475223,
+              "joint2": -0.7890015158152726,
+              "joint3": 0.030133405754300336,
+              "joint4": 1.5857980780478673,
+              "joint5": 0.0
+            },
+            "metrics": {
+              "distance_m": 0.5212989549334867,
+              "distance_error_m": 0.03129895493348667,
+              "aim_error_deg": 0.9607876070566707,
+              "incidence_deg": 55.32930048142852,
+              "margin_px": 223.98135588717804,
+              "accepted": true
+            }
+          },
+          "first_accepted": {
+            "source": "station_optimized",
+            "search_distance_m": 0.49,
+            "max_joint_change_deg": 53.99162885473622,
+            "joints": {
+              "joint1": -0.9023488863475223,
+              "joint2": -0.7890015158152726,
+              "joint3": 0.030133405754300336,
+              "joint4": 1.5857980780478673,
+              "joint5": 0.0
+            },
+            "metrics": {
+              "distance_m": 0.5212989549334867,
+              "distance_error_m": 0.03129895493348667,
+              "aim_error_deg": 0.9607876070566707,
+              "incidence_deg": 55.32930048142852,
+              "margin_px": 223.98135588717804,
+              "accepted": true
+            }
+          },
+          "recapture": "visible"
+        },
+        "trf": {
+          "median_ms": 1609.9928000039654,
+          "timing_ms": [
+            1609.9928000039654
+          ],
+          "candidates": 1,
+          "accepted_numerical": 1,
+          "first_numerical": {
+            "source": "station_optimized",
+            "search_distance_m": 0.49,
+            "max_joint_change_deg": 53.99142816982707,
+            "joints": {
+              "joint1": -0.9023453837350984,
+              "joint2": -0.7890082121673604,
+              "joint3": 0.03019174056806133,
+              "joint4": 1.5857461569071447,
+              "joint5": 0.0
+            },
+            "metrics": {
+              "distance_m": 0.5212937414440735,
+              "distance_error_m": 0.031293741444073486,
+              "aim_error_deg": 0.960711573021329,
+              "incidence_deg": 55.329346101963836,
+              "margin_px": 223.98095910732695,
+              "accepted": true
+            }
+          },
+          "first_accepted": {
+            "source": "station_optimized",
+            "search_distance_m": 0.49,
+            "max_joint_change_deg": 53.99142816982707,
+            "joints": {
+              "joint1": -0.9023453837350984,
+              "joint2": -0.7890082121673604,
+              "joint3": 0.03019174056806133,
+              "joint4": 1.5857461569071447,
+              "joint5": 0.0
+            },
+            "metrics": {
+              "distance_m": 0.5212937414440735,
+              "distance_error_m": 0.031293741444073486,
+              "aim_error_deg": 0.960711573021329,
+              "incidence_deg": 55.329346101963836,
+              "margin_px": 223.98095910732695,
+              "accepted": true
+            }
+          },
+          "recapture": "visible"
+        }
+      }
+    }
+  ]
+}

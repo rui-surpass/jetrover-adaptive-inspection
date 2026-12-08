@@ -1,0 +1,17 @@
+{
+  "mode": "real_plan_only",
+  "group": "arm",
+  "base_frame": "base_link",
+  "camera_frame": "depth_cam_link",
+  "optical_frame": "depth_cam_color_optical_frame",
+  "T_mount_optical": null,
+  "mount_verified": false,
+  "joint_names": ["joint1", "joint2", "joint3", "joint4", "joint5"],
+  "joint_state_topic": "/inspection/measured_joint_states",
+  "fk_service": "/compute_fk",
+  "validity_service": "/check_state_validity",
+  "scene_service": "/apply_planning_scene",
+  "plan_service": "/plan_kinematic_path",
+  "search_starts": 16,
+  "note": "需要独立实体MoveIt规划会话。不能用start.sh rviz启动的mock模型代替。相机安装矩阵待实测核验。"
+}
