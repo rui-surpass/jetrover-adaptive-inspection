@@ -1,16 +1,16 @@
-<h1><img src="assets/logo.svg" width="40" height="40" align="middle" alt=""> JetRover Adaptive Inspection</h1>
+<h1><img src="assets/project-title.svg" width="620" alt="JetRover Adaptive Inspection"></h1>
 
-<img src="assets/jetrover-lab.jpg" width="245" align="right" alt="Tracked JetRover with a green arm, depth camera and gripper on a white background.">
-
-**RGB-D viewpoint planning for crack inspection inside steel box girders**
-
-An operator marks a crack and an adjacent patch of the same plate in an RGB-D image. The workbench reconstructs the target in 3D, searches for a camera pose that keeps the crack in frame, and checks the arm motion with MoveIt. After reviewing the motion in 3D, the operator can confirm it and capture a new camera frame.
-
-**中文简介**　本项目研究 JetRover 履带式移动机械臂在钢箱梁内部的视觉引导自适应成像，面向焊接连接处和横隔板开孔边缘等部位的局部表面裂纹。底盘停稳后，操作者框选裂纹及同一板面上的平整区域。程序利用 RGB-D 数据估计裂纹的空间位置、范围和板面朝向，搜索满足对准与入画要求的相机位姿，并检查关节限位和建模场景中的碰撞。操作者查看三维预览并确认后，系统执行调姿、停稳复拍并保存记录。
-
-目前已整理实桥模型中高、低两个工位的仿真，比较了 DLS、PINV 和 TRF 三种逆运动学方法，并记录了首次室内实机调姿与复拍。后续将在相同工况下对比固定姿态、人工调姿和自适应调姿，评价成像效果、任务成功率和耗时。
-
-<br clear="both">
+<table width="100%">
+<tr>
+<td width="550" valign="top">
+<p><strong>RGB-D viewpoint planning for crack inspection inside steel box girders</strong></p>
+<p>An operator marks a crack and an adjacent patch of the same plate in an RGB-D image. The workbench reconstructs the target in 3D, searches for a camera pose that keeps the crack in frame, and checks the arm motion with MoveIt. After reviewing the motion in 3D, the operator can confirm it and capture a new camera frame.</p>
+<p><strong>中文简介</strong>　项目研究 JetRover 履带式移动机械臂在钢箱梁内部的视觉引导自适应成像，面向焊接连接处和横隔板开孔边缘的局部裂纹。底盘停稳后，操作者框选裂纹及同一板面的平整区域。程序利用 RGB-D 数据估计裂纹位置和板面朝向，搜索相机位姿并检查机械臂路径。操作者确认三维预览后，系统执行调姿、复拍并保存记录。</p>
+<p>目前已完成高低位仿真、三种逆运动学方法的对比及首次室内实机演示。后续将在相同工况下对比固定姿态、人工调姿和自适应调姿，评价成像效果、任务成功率和耗时。</p>
+</td>
+<td width="346" align="center" valign="bottom"><img src="assets/jetrover-lab.jpg" width="330" alt="Tracked JetRover with a green arm, depth camera and gripper on a white background."></td>
+</tr>
+</table>
 
 **[Hardware demonstration](#hardware-demonstration) · [Workflow](#workflow) · [Imaging metrics](#imaging-metrics) · [Simulation benchmark](#simulation-benchmark) · [Reproduction](#reproduction)**
 
@@ -43,12 +43,15 @@ Both routes share target geometry, camera kinematics and image metrics. Physical
 
 ![Camera center, optical axis, target, plate normal, aim error, incidence angle and working distance](assets/viewpoint-metrics.svg)
 
-| Metric | Definition | Controlled simulation criterion |
-| --- | --- | --- |
-| Aim error (°) | Angle between the optical axis and the ray from camera center **C** to target **P** | ≤ 3° |
-| Incidence angle (°) | Angle between the camera-facing plate normal at **P** and the ray from **P** to **C**. A value near zero is a near-normal view | ≤ 10° at the low station, ≤ 60° at the high station |
-| Working distance (mm) | Straight-line distance from **C** to **P** | Within the station's configured working-distance window |
-| Image margin (px) | Minimum distance from the projected crack ROI boundary to any image edge | ≥ 15 px |
+<table width="100%">
+<thead><tr><th width="160" align="left">Metric</th><th width="62" align="center">Unit</th><th width="405" align="left">Definition</th><th width="212" align="left">VM acceptance</th></tr></thead>
+<tbody>
+<tr><td><strong>Aim error</strong></td><td align="center">°</td><td>Angle between the optical axis and the ray from C to P.</td><td>≤ 3°</td></tr>
+<tr><td><strong>Incidence angle</strong></td><td align="center">°</td><td>Angle between the camera-facing plate normal and the ray from P to C.</td><td>Low ≤ 10°<br>High ≤ 60°</td></tr>
+<tr><td><strong>Working distance</strong></td><td align="center">mm</td><td>Straight-line distance from C to P.</td><td>Station-specific window</td></tr>
+<tr><td><strong>Image margin</strong></td><td align="center">px</td><td>Smallest gap between the projected crack ROI and the image edge.</td><td>≥ 15 px</td></tr>
+</tbody>
+</table>
 
 The original VM demonstration also required aim and incidence to improve by at least 8° and 3°, respectively. The controlled solver suite uses the endpoint criteria in the table. The unrestricted-distance hardware mode checks aim, centering, image margin and a front-facing view, then prefers lower incidence among acceptable poses.
 
@@ -56,22 +59,28 @@ The original VM demonstration also required aim and incidence to improve by at l
 
 The scenario uses a real-bridge-derived steel box girder and a 0.9-scale JetRover Tank model. The cracks are synthetic targets placed in the girder geometry.
 
-| High station | Low station |
-| :---: | :---: |
-| <img src="assets/sim-high-rviz.jpg" width="440" alt="High-station RViz view"> | <img src="assets/sim-low-rviz.jpg" width="440" alt="Low-station RViz view"> |
-| <img src="assets/sim-high-camera.png" width="440" alt="Simulated crack at the upper U-rib and diaphragm cutout"> | <img src="assets/sim-low-camera.png" width="440" alt="Simulated crack at the lower diaphragm seam"> |
-| Upper U-rib and diaphragm cutout · 37.87 × 2.00 mm · 250 mm approach | Diaphragm seam · 40.63 × 2.00 mm · 230 mm approach |
-| [High-station RViz video](assets/sim-high.mp4) | [Low-station RViz video](assets/sim-low.mp4) |
+![High- and low-station simulation. The top row shows both RViz views. The bottom row shows the simulated cracks in matching camera crops.](assets/simulation-stations.jpg)
+
+<table width="100%">
+<thead><tr><th width="90" align="left">Station</th><th width="265" align="left">Crack location</th><th width="138" align="right">Size (mm)</th><th width="135" align="right">Approach (mm)</th><th width="211" align="left">Original media</th></tr></thead>
+<tbody>
+<tr><td>High</td><td>Upper U-rib and diaphragm cutout</td><td align="right">37.87 × 2.00</td><td align="right">250</td><td><a href="assets/sim-high.mp4">Video</a> · <a href="assets/sim-high-rviz.jpg">RViz</a> · <a href="assets/sim-high-camera.png">Camera</a></td></tr>
+<tr><td>Low</td><td>Diaphragm seam</td><td align="right">40.63 × 2.00</td><td align="right">230</td><td><a href="assets/sim-low.mp4">Video</a> · <a href="assets/sim-low-rviz.jpg">RViz</a> · <a href="assets/sim-low-camera.png">Camera</a></td></tr>
+</tbody>
+</table>
 
 ### Example VM recaptures
 
-| Metric | Low station, initial → recapture | High station, initial → recapture |
-| --- | ---: | ---: |
-| Aim error (°) | 18.52 → 0.27 | 29.27 → 0.92 |
-| Incidence angle (°) | 6.17 → 1.39 | 63.97 → 52.88 |
-| Working distance (mm) | 294.4 → 288.4 | 405.2 → 509.7 |
+<table width="100%">
+<thead><tr><th width="160" align="left">Metric</th><th width="62" align="center">Unit</th><th width="300" align="right">Low station</th><th width="317" align="right">High station</th></tr></thead>
+<tbody>
+<tr><td><strong>Aim error</strong></td><td align="center">°</td><td align="right">18.52 → 0.27</td><td align="right">29.27 → 0.92</td></tr>
+<tr><td><strong>Incidence angle</strong></td><td align="center">°</td><td align="right">6.17 → 1.39</td><td align="right">63.97 → 52.88</td></tr>
+<tr><td><strong>Working distance</strong></td><td align="center">mm</td><td align="right">294.4 → 288.4</td><td align="right">405.2 → 509.7</td></tr>
+</tbody>
+</table>
 
-These figures come from two recorded VM demonstrations. The low station used manual ROI selection for a near-normal view. The high station used automatic ROI selection for a centered oblique view.
+Values are shown as initial view → recapture. The low station used manual ROI selection for a near-normal view. The high station used automatic ROI selection for a centered oblique view.
 
 ### Inverse kinematics comparison
 

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="48" viewBox="0 0 620 48" role="img" aria-labelledby="title">
+  <title id="title">JetRover Adaptive Inspection</title>
+  <style>
+    .wordmark { fill: #202124; }
+    @media (prefers-color-scheme: dark) { .wordmark { fill: #f0f1f2; } }
+  </style>
+  <g transform="translate(0 7) scale(.265625)">
+    <rect x="1" y="1" width="126" height="126" rx="27" fill="#f4f3ef"/>
+    <path fill="#222" d="M24 36h80v12H83L54 91H37l29-43H24zM104 92H72l8-12h24z"/>
+    <circle cx="96" cy="61" r="6" fill="#222"/>
+  </g>
+  <text class="wordmark" x="47" y="36" font-family="'Segoe UI', system-ui, Arial, sans-serif" font-size="37" font-weight="650">JetRover Adaptive Inspection</text>
+</svg>
