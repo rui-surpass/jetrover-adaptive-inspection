@@ -1,16 +1,16 @@
 <h1><img src="assets/project-title.svg" width="620" alt="JetRover Adaptive Inspection"></h1>
 
-<table width="100%">
-<tr>
-<td width="550" valign="top">
-<p><strong>RGB-D viewpoint planning for crack inspection inside steel box girders</strong></p>
-<p>An operator marks a crack and an adjacent patch of the same plate in an RGB-D image. The workbench reconstructs the target in 3D, searches for a camera pose that keeps the crack in frame, and checks the arm motion with MoveIt. After reviewing the motion in 3D, the operator can confirm it and capture a new camera frame.</p>
-<p><strong>中文简介</strong>　项目研究 JetRover 履带式移动机械臂在钢箱梁内部的视觉引导自适应成像，面向焊接连接处和横隔板开孔边缘的局部裂纹。底盘停稳后，操作者框选裂纹及同一板面的平整区域。程序利用 RGB-D 数据估计裂纹位置和板面朝向，搜索相机位姿并检查机械臂路径。操作者确认三维预览后，系统执行调姿、复拍并保存记录。</p>
-<p>目前已完成高低位仿真、三种逆运动学方法的对比及首次室内实机演示。后续将在相同工况下对比固定姿态、人工调姿和自适应调姿，评价成像效果、任务成功率和耗时。</p>
-</td>
-<td width="346" align="center" valign="bottom"><img src="assets/jetrover-lab.jpg" width="330" alt="Tracked JetRover with a green arm, depth camera and gripper on a white background."></td>
-</tr>
-</table>
+<img src="assets/jetrover-lab.jpg" width="340" align="right" alt="Tracked JetRover with a green arm, depth camera and gripper on a white background.">
+
+**RGB-D viewpoint planning for steel box girder crack inspection**
+
+The operator marks a crack and a flat patch on the same plate. The workbench reconstructs the target in 3D, searches for a camera pose, and checks the arm path with MoveIt. The operator reviews the motion in 3D before confirming the adjustment and recapture.
+
+项目研究 JetRover 履带式移动机械臂在钢箱梁内部的自适应成像，面向焊接连接处和横隔板开孔边缘的局部裂纹。底盘停稳后，操作者框选裂纹和同一板面上的平整区域。程序根据 RGB-D 估计裂纹位置和板面朝向，搜索相机位姿并检查机械臂路径。确认三维预览后，系统执行调姿、复拍并保存记录。
+
+目前已完成双工位仿真、三种逆运动学方法对比及首次室内实机演示。后续将在相同工况下比较固定姿态、人工调姿和自适应调姿的成像效果、任务成功率与耗时。
+
+<br clear="all">
 
 **[Hardware demonstration](#hardware-demonstration) · [Workflow](#workflow) · [Imaging metrics](#imaging-metrics) · [Simulation benchmark](#simulation-benchmark) · [Reproduction](#reproduction)**
 
@@ -44,12 +44,12 @@ Both routes share target geometry, camera kinematics and image metrics. Physical
 ![Camera center, optical axis, target, plate normal, aim error, incidence angle and working distance](assets/viewpoint-metrics.svg)
 
 <table width="100%">
-<thead><tr><th width="160" align="left">Metric</th><th width="62" align="center">Unit</th><th width="405" align="left">Definition</th><th width="212" align="left">VM acceptance</th></tr></thead>
+<thead><tr><th width="222" align="left">Metric</th><th width="405" align="left">Definition</th><th width="212" align="left">VM acceptance</th></tr></thead>
 <tbody>
-<tr><td><strong>Aim error</strong></td><td align="center">°</td><td>Angle between the optical axis and the ray from C to P.</td><td>≤ 3°</td></tr>
-<tr><td><strong>Incidence angle</strong></td><td align="center">°</td><td>Angle between the camera-facing plate normal and the ray from P to C.</td><td>Low ≤ 10°<br>High ≤ 60°</td></tr>
-<tr><td><strong>Working distance</strong></td><td align="center">mm</td><td>Straight-line distance from C to P.</td><td>Station-specific window</td></tr>
-<tr><td><strong>Image margin</strong></td><td align="center">px</td><td>Smallest gap between the projected crack ROI and the image edge.</td><td>≥ 15 px</td></tr>
+<tr><td><strong>Aim&nbsp;error</strong>&nbsp;(°)</td><td>Angle between the optical axis and the ray from C to P.</td><td>≤ 3°</td></tr>
+<tr><td><strong>Incidence&nbsp;angle</strong>&nbsp;(°)</td><td>Angle between the camera-facing plate normal and the ray from P to C.</td><td>Low ≤ 10°<br>High ≤ 60°</td></tr>
+<tr><td><strong>Working&nbsp;distance</strong>&nbsp;(mm)</td><td>Straight-line distance from C to P.</td><td>Station-specific window</td></tr>
+<tr><td><strong>Image&nbsp;margin</strong>&nbsp;(px)</td><td>Smallest gap between the projected crack ROI and the image edge.</td><td>≥ 15 px</td></tr>
 </tbody>
 </table>
 
@@ -59,7 +59,7 @@ The original VM demonstration also required aim and incidence to improve by at l
 
 The scenario uses a real-bridge-derived steel box girder and a 0.9-scale JetRover Tank model. The cracks are synthetic targets placed in the girder geometry.
 
-![High- and low-station simulation. The top row shows both RViz views. The bottom row shows the simulated cracks in matching camera crops.](assets/simulation-stations.jpg)
+[![High- and low-station simulation. The top row shows both RViz viewports. The bottom row shows the simulated cracks in matching camera crops.](assets/simulation-stations.jpg)](assets/simulation-stations.jpg)
 
 <table width="100%">
 <thead><tr><th width="90" align="left">Station</th><th width="265" align="left">Crack location</th><th width="138" align="right">Size (mm)</th><th width="135" align="right">Approach (mm)</th><th width="211" align="left">Original media</th></tr></thead>
@@ -72,11 +72,11 @@ The scenario uses a real-bridge-derived steel box girder and a 0.9-scale JetRove
 ### Example VM recaptures
 
 <table width="100%">
-<thead><tr><th width="160" align="left">Metric</th><th width="62" align="center">Unit</th><th width="300" align="right">Low station</th><th width="317" align="right">High station</th></tr></thead>
+<thead><tr><th width="222" align="left">Metric</th><th width="300" align="right">Low station</th><th width="317" align="right">High station</th></tr></thead>
 <tbody>
-<tr><td><strong>Aim error</strong></td><td align="center">°</td><td align="right">18.52 → 0.27</td><td align="right">29.27 → 0.92</td></tr>
-<tr><td><strong>Incidence angle</strong></td><td align="center">°</td><td align="right">6.17 → 1.39</td><td align="right">63.97 → 52.88</td></tr>
-<tr><td><strong>Working distance</strong></td><td align="center">mm</td><td align="right">294.4 → 288.4</td><td align="right">405.2 → 509.7</td></tr>
+<tr><td><strong>Aim&nbsp;error</strong>&nbsp;(°)</td><td align="right">18.52 → 0.27</td><td align="right">29.27 → 0.92</td></tr>
+<tr><td><strong>Incidence&nbsp;angle</strong>&nbsp;(°)</td><td align="right">6.17 → 1.39</td><td align="right">63.97 → 52.88</td></tr>
+<tr><td><strong>Working&nbsp;distance</strong>&nbsp;(mm)</td><td align="right">294.4 → 288.4</td><td align="right">405.2 → 509.7</td></tr>
 </tbody>
 </table>
 
