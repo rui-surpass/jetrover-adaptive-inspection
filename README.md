@@ -1,4 +1,4 @@
-<h1><img src="assets/project-title.svg" width="620" alt="JetRover Adaptive Inspection"></h1>
+<h1><img src="assets/girdersight-banner.png" width="100%" alt="GirderSight"></h1>
 
 <img src="assets/jetrover-lab.jpg" width="340" align="right" alt="Tracked JetRover with a green arm, depth camera and gripper on a white background.">
 
@@ -12,13 +12,13 @@ The operator marks a crack and a flat patch on the same plate. The workbench rec
 
 <br clear="all">
 
-**[Hardware demonstration](#hardware-demonstration) · [Workflow](#workflow) · [Imaging metrics](#imaging-metrics) · [Simulation benchmark](#simulation-benchmark) · [Reproduction](#reproduction)**
+**[Adaptive adjustment](#camera-views-before-and-after-adaptive-adjustment) · [Workflow](#workflow) · [Imaging metrics](#imaging-metrics) · [Simulation benchmark](#simulation-benchmark) · [Reproduction](#reproduction)**
 
-## Hardware demonstration
+## Camera views before and after adaptive adjustment
 
-![Two camera views of the crack coupon before and after the first successful laboratory adjustment](assets/first-run-comparison.jpg)
+![Camera views of the same crack target before and after adaptive adjustment on the physical JetRover](assets/first-run-comparison.jpg)
 
-The frames use the same crop of the workbench's camera viewport. The after frame shows the coupon following operator-confirmed arm motion in the first successful laboratory run.
+Both frames show the same crack target on the lab specimen. After adaptive adjustment, the specimen occupies more of the frame and the crack appears at a larger image scale. Both views use the same viewport crop.
 
 [Camera before](assets/camera-before.jpg) · [Camera after](assets/camera-after.jpg) · [Robot before](assets/robot-before.jpg) · [Robot after](assets/robot-after.jpg)
 
