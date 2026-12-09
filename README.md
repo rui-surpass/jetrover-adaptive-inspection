@@ -12,9 +12,9 @@ The operator marks a crack and a flat patch on the same plate. The workbench rec
 
 <br clear="all">
 
-**[Adaptive adjustment](#camera-views-before-and-after-adaptive-adjustment) · [Workflow](#workflow) · [Imaging metrics](#imaging-metrics) · [Simulation benchmark](#simulation-benchmark) · [Reproduction](#reproduction)**
+**[Demo](#adaptive-imaging-demo) · [Workflow](#workflow) · [Imaging metrics](#imaging-metrics) · [Simulation benchmark](#simulation-benchmark) · [Reproduction](#reproduction)**
 
-## Camera views before and after adaptive adjustment
+## Adaptive Imaging Demo
 
 ![Camera views of the same crack target before and after adaptive adjustment on the physical JetRover](assets/first-run-comparison.jpg)
 
